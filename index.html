@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marjorie</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="dashboard">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="brand-area">
+
+                <div class="brand-mark">
+                    
+                </div>
+
+                <div>
+                    <p class="brand-small">
+                       
+                    </p>
+
+                    <h1>
+                        Marjorie Nabat
+                    </h1>
+                </div>
+
+            </div>
+
+            <div class="connection">
+
+                <span id="statusDot" class="connection-dot"></span>
+
+                <div>
+                    <span class="connection-label">
+                        SYSTEM
+                    </span>
+
+                    <strong id="statusText">
+                        Offline
+                    </strong>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN GRID -->
+        <section class="main-grid">
+
+            <!-- LEFT PANEL -->
+            <div class="control-panel">
+
+                <div class="panel-heading">
+
+                    <span class="section-number">
+                      
+                    </span>
+
+                    <div>
+                        <p>
+                            
+                        </p>
+
+                        <h2>
+                            
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="interval-box">
+
+                    <label for="interval">
+                        RECORD EVERY
+                    </label>
+
+                    <div class="number-field">
+
+                        <input
+                            type="number"
+                            id="interval"
+                            min="1"
+                            placeholder="10"
+                        >
+
+                        <span>
+                            SEC
+                        </span>
+
+                    </div>
+
+                    <small>
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    id="startBtn"
+                    class="collect-button"
+                >
+
+                    <span class="button-icon">
+                        ▶
+                    </span>
+
+                    <span>
+                        Start Collection
+                    </span>
+
+                </button>
+
+
+                <div class="mini-status">
+
+                    <div class="status-line">
+
+                        <span>
+                           
+                        </span>
+
+                        <strong id="collectionState">
+                            
+                        </strong>
+
+                    </div>
+
+                    <div class="status-line">
+
+                        <span>
+                             
+                        </span>
+
+                        <strong id="intervalDisplay">
+                            
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COUNTDOWN PANEL -->
+            <div class="timer-panel">
+
+                <div class="timer-top">
+
+                    <span class="section-number">
+                        02
+                    </span>
+
+                    <span class="live-tag">
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="timer-content">
+
+                    <p>
+                        NEXT RECORD IN
+                    </p>
+
+                    <div class="timer-value">
+
+                        <span id="countdown">
+                            —
+                        </span>
+
+                        <small>
+                            sec
+                        </small>
+
+                    </div>
+
+                    <div class="timer-line">
+                        <span id="timerProgress"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="timer-footer">
+
+                    <span>
+                      
+                    </span>
+
+                    <span>
+                        
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA SECTION -->
+        <section class="records-section">
+
+            <div class="records-heading">
+
+                <div class="heading-left">
+
+                    <span class="section-number">
+                        03
+                    </span>
+
+                    <div>
+
+                        <p>
+                            REALTIME DATABASE
+                        </p>
+
+                        <h2>
+                             Records
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="record-badge">
+
+                    <span id="recordCount">
+                        0
+                    </span>
+
+                    <small>
+                        RECORDS
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                TIME
+                            </th>
+
+                            <th>
+                                FLOAT
+                            </th>
+
+                            <th>
+                                INTEGER
+                            </th>
+
+                            <th>
+                                STRING
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="sensorTable">
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty-row"
+                            >
+                                <div class="empty-content">
+
+                                    <span class="empty-icon">
+                                        ◌
+                                    </span>
+
+                                    <strong>
+                                        No records yet
+                                    </strong>
+
+                                    <small>
+                                        Start collection to receive ESP32 data.
+                                    </small>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <span>
+               MARJORIE
+            </span>
+
+            <span class="footer-divider">
+                /
+            </span>
+
+            <span>
+                FIREBASE RTDB
+            </span>
+
+            <span class="footer-divider">
+                /
+            </span>
+
+            <span>
+                ESP32
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script
+        type="module"
+        src="script.js"
+    ></script>
+
+</body>
+
+</html>
